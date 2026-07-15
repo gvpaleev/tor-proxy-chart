@@ -3,7 +3,7 @@ name: tor-proxy
 description: Tor SOCKS5-прокси
 type: application
 version: 1.0.0
-appVersion: "1.0.0"
+appVersion: "v1.0.0"
 maintainers:
   - name: gvpaleev
     url: https://github.com/gvpaleev
