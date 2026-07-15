@@ -1,0 +1,24 @@
+apiVersion: v2
+name: tor-proxy
+description: Tor SOCKS5-прокси
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+maintainers:
+  - name: gvpaleev
+    url: https://github.com/gvpaleev
+sources:
+  - https://github.com/gvpaleev/tor-proxy-chart
+annotations:
+  artifacthub.io/license: MIT
+  artifacthub.io/changes: |
+    - kind: added
+      description: Initial release — Tor SOCKS5 proxy with optional upstream Socks5Proxy
+  artifacthub.io/images: |
+    - name: tor-proxy
+      image: docker.io/gvpaleevkz/tor-proxy:1.0.0
+  artifacthub.io/links: |
+    - name: Docker Hub
+      url: https://hub.docker.com/repository/docker/gvpaleevkz/tor-proxy/general
+    - name: Tor Project
+      url: https://www.torproject.org

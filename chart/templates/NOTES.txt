@@ -1,0 +1,26 @@
+tor-proxy установлен: {{ include "tor-proxy.fullname" . }} (namespace {{ .Release.Namespace }})
+
+SOCKS5-прокси доступен внутри кластера по адресу:
+    {{ include "tor-proxy.fullname" . }}.{{ .Release.Namespace }}.svc:{{ .Values.service.port }}
+
+Быстрая проверка (из пода с curl):
+    kubectl -n {{ .Release.Namespace }} run test --rm -it --image=alpine:3.21 -- sh
+    apk add curl
+    curl -x socks5h://{{ include "tor-proxy.fullname" . }}:{{ .Values.service.port }} https://httpbin.org/ip
+
+Port-forward для локального тестирования:
+    kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "tor-proxy.fullname" . }} {{ .Values.service.port }}:{{ .Values.service.port }}
+    curl -x socks5h://127.0.0.1:{{ .Values.service.port }} https://httpbin.org/ip
+
+Установка/обновление:
+    helm --kube-context <kube-context> -n {{ .Release.Namespace }} upgrade --install {{ .Release.Name }} ./chart
+
+Образ тянется из Docker Hub: {{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}
+
+Чейнинг через xray-proxy:
+    helm upgrade --install {{ .Release.Name }} ./chart \
+      --set tor.socks5Proxy=xray-proxy:1080
+
+Наружу без ingress — NodePort:
+    helm upgrade --install {{ .Release.Name }} ./chart \
+      --set service.type=NodePort --set service.nodePort=31080

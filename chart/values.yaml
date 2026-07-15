@@ -1,0 +1,46 @@
+# Default values for tor-proxy.
+
+image:
+  # Docker Hub image: https://hub.docker.com/repository/docker/gvpaleevkz/tor-proxy/general
+  repository: docker.io/gvpaleevkz/tor-proxy
+  # Image tag. Empty = chart appVersion (1.0.0).
+  tag: ""
+  pullPolicy: Always
+
+replicaCount: 1
+
+imagePullSecrets: []
+
+nameOverride: ""
+fullnameOverride: ""
+
+service:
+  # ClusterIP — SOCKS5 used within cluster.
+  # For external access use NodePort and set nodePort below.
+  type: ClusterIP
+  port: 9050
+  # Fixed port for type: NodePort (empty = cluster-assigned).
+  nodePort: ""
+
+# Tor settings
+tor:
+  socksPort: 9050
+  controlPort: 9051
+  dataDirectory: /var/lib/tor
+  logLevel: notice
+
+  # Optional upstream SOCKS5 proxy (e.g., "xray-proxy:1080").
+  # Leave empty if Tor should connect directly.
+  socks5Proxy: ""
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 32Mi
+  limits:
+    memory: 128Mi
+
+podAnnotations: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}
